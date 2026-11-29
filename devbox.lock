@@ -163,41 +163,41 @@
         }
       }
     },
-    "markdownlint-cli@0.50.0": {
-      "last_modified": "2026-10-27T21:33:45Z",
-      "resolved": "github:NixOS/nixpkgs/f05535a0efcb2134c478d1e88434fadf486d42b5#markdownlint-cli",
+    "markdownlint-cli@0.50.1": {
+      "last_modified": "2026-11-28T20:25:06Z",
+      "resolved": "github:NixOS/nixpkgs/9de57ddbd4f8f6001f08020a2db0187e2e499888#markdownlint-cli",
       "source": "devbox-search",
-      "version": "0.50.0",
+      "version": "0.50.1",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/vxv3i4pnfjm7080b4d2xfqrq0xvy44jk-markdownlint-cli-0.50.0",
+              "path": "/nix/store/d85l6705pslh43k6kwzk1yz2vzfi5z06-markdownlint-cli-0.50.1",
               "default": true
             }
           ],
-          "store_path": "/nix/store/vxv3i4pnfjm7080b4d2xfqrq0xvy44jk-markdownlint-cli-0.50.0"
+          "store_path": "/nix/store/d85l6705pslh43k6kwzk1yz2vzfi5z06-markdownlint-cli-0.50.1"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/yirliykpnzsnmqriz0c7kl1yaxaf7yxx-markdownlint-cli-0.50.0",
+              "path": "/nix/store/hcdcicc8mmx7ggclzah3f1hgzk986kdv-markdownlint-cli-0.50.1",
               "default": true
             }
           ],
-          "store_path": "/nix/store/yirliykpnzsnmqriz0c7kl1yaxaf7yxx-markdownlint-cli-0.50.0"
+          "store_path": "/nix/store/hcdcicc8mmx7ggclzah3f1hgzk986kdv-markdownlint-cli-0.50.1"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/nmrscnak4m36lgwnx129i067r1waygyq-markdownlint-cli-0.50.0",
+              "path": "/nix/store/7x3bvj716mjz3vc4wmfhkgzx87cn4142-markdownlint-cli-0.50.1",
               "default": true
             }
           ],
-          "store_path": "/nix/store/nmrscnak4m36lgwnx129i067r1waygyq-markdownlint-cli-0.50.0"
+          "store_path": "/nix/store/7x3bvj716mjz3vc4wmfhkgzx87cn4142-markdownlint-cli-0.50.1"
         }
       }
     }
