@@ -1,51 +1,41 @@
 {
   "lockfile_version": "1",
   "packages": {
-    "cspell@9.7.0": {
-      "last_modified": "2026-03-01T09:58:01Z",
-      "resolved": "github:NixOS/nixpkgs/42bbf3e1e000963f4f3f37daa822c67c4d8856c4#cspell",
+    "cspell@10.5.2": {
+      "last_modified": "2026-11-28T20:25:06Z",
+      "resolved": "github:NixOS/nixpkgs/9de57ddbd4f8f6001f08020a2db0187e2e499888#cspell",
       "source": "devbox-search",
-      "version": "9.7.0",
+      "version": "10.5.2",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/ky6n7qzr3mnh05kx65xd5w8qfddyaj7z-cspell-9.7.0",
+              "path": "/nix/store/c7n18akbl8bz2crvvamd2dsxbjrxhv6i-cspell-10.5.2",
               "default": true
             }
           ],
-          "store_path": "/nix/store/ky6n7qzr3mnh05kx65xd5w8qfddyaj7z-cspell-9.7.0"
+          "store_path": "/nix/store/c7n18akbl8bz2crvvamd2dsxbjrxhv6i-cspell-10.5.2"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/1icjfgliv0vyfqib8radsz2gch2nyzrz-cspell-9.7.0",
+              "path": "/nix/store/vgj4vdxyxnfddipfxpb5rarn4kgkl6v7-cspell-10.5.2",
               "default": true
             }
           ],
-          "store_path": "/nix/store/1icjfgliv0vyfqib8radsz2gch2nyzrz-cspell-9.7.0"
-        },
-        "x86_64-darwin": {
-          "outputs": [
-            {
-              "name": "out",
-              "path": "/nix/store/mrl64s31xmkhn9gzbjgbwrwy8vcmnbwk-cspell-9.7.0",
-              "default": true
-            }
-          ],
-          "store_path": "/nix/store/mrl64s31xmkhn9gzbjgbwrwy8vcmnbwk-cspell-9.7.0"
+          "store_path": "/nix/store/vgj4vdxyxnfddipfxpb5rarn4kgkl6v7-cspell-10.5.2"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/011c1jq39y8p0zbg88lfz4k0c63b9bk0-cspell-9.7.0",
+              "path": "/nix/store/hspmx9dm4gkw7wqcav5kvmy1nwmbqwam-cspell-10.5.2",
               "default": true
             }
           ],
-          "store_path": "/nix/store/011c1jq39y8p0zbg88lfz4k0c63b9bk0-cspell-9.7.0"
+          "store_path": "/nix/store/hspmx9dm4gkw7wqcav5kvmy1nwmbqwam-cspell-10.5.2"
         }
       }
     },
