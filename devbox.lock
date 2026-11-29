@@ -125,41 +125,41 @@
         }
       }
     },
-    "gotools@0.52.0": {
-      "last_modified": "2026-11-13T07:26:56Z",
-      "resolved": "github:NixOS/nixpkgs/e126e9e73c335158ff8279ac14d5f4afec153716#gotools",
+    "gotools@0.53.0": {
+      "last_modified": "2026-11-28T20:25:06Z",
+      "resolved": "github:NixOS/nixpkgs/9de57ddbd4f8f6001f08020a2db0187e2e499888#gotools",
       "source": "devbox-search",
-      "version": "0.52.0",
+      "version": "0.53.0",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/aidn23s8fajv1328xx35ch8kikx2h66j-gotools-0.52.0",
+              "path": "/nix/store/6i815lfhkac5aqcyhdvm5lwrwz6ph088-gotools-0.53.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/aidn23s8fajv1328xx35ch8kikx2h66j-gotools-0.52.0"
+          "store_path": "/nix/store/6i815lfhkac5aqcyhdvm5lwrwz6ph088-gotools-0.53.0"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/2jf806yyfmvblbhffc11ha5632nl1r79-gotools-0.52.0",
+              "path": "/nix/store/hf4yvwnwkbkz0apw0qy3p7k6c5qm5a6c-gotools-0.53.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/2jf806yyfmvblbhffc11ha5632nl1r79-gotools-0.52.0"
+          "store_path": "/nix/store/hf4yvwnwkbkz0apw0qy3p7k6c5qm5a6c-gotools-0.53.0"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/jksf7jam7r620f4xg49x2ih09g1d66km-gotools-0.52.0",
+              "path": "/nix/store/dsk4ijr93fm34hlw157kck73zzdgky1w-gotools-0.53.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/jksf7jam7r620f4xg49x2ih09g1d66km-gotools-0.52.0"
+          "store_path": "/nix/store/dsk4ijr93fm34hlw157kck73zzdgky1w-gotools-0.53.0"
         }
       }
     },
