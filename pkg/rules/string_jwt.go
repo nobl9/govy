@@ -4,7 +4,9 @@ import (
 	"bytes"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"slices"
 	"strings"
 	"unicode"
 	"unicode/utf8"
@@ -19,11 +21,11 @@ const (
 func validateJWTUsingJWS(s string) error {
 	headerSegment, remaining, ok := strings.Cut(s, ".")
 	if !ok {
-		return fmt.Errorf("expected exactly 3 JWT segments")
+		return errors.New("expected exactly 3 JWT segments")
 	}
 	claimsSegment, signatureSegment, ok := strings.Cut(remaining, ".")
 	if !ok || strings.Contains(signatureSegment, ".") {
-		return fmt.Errorf("expected exactly 3 JWT segments")
+		return errors.New("expected exactly 3 JWT segments")
 	}
 
 	headers, err := decodeJWTJSONObject(headerSegment, "JWT header")
@@ -45,10 +47,10 @@ func validateJWTUsingJWS(s string) error {
 		if signatureSegment == "" {
 			return nil
 		}
-		return fmt.Errorf(`JWT signature segment must be empty when alg is "none"`)
+		return errors.New(`JWT signature segment must be empty when alg is "none"`)
 	}
 	if signatureSegment == "" {
-		return fmt.Errorf(`JWT signature segment must not be empty unless alg is "none"`)
+		return errors.New(`JWT signature segment must not be empty unless alg is "none"`)
 	}
 	if err = validateJWTBase64URLSegment(signatureSegment, "JWT signature"); err != nil {
 		return err
@@ -74,38 +76,36 @@ func validateJWSB64Header(headers map[string]json.RawMessage) error {
 
 	b64Raw = bytes.TrimSpace(b64Raw)
 	if bytes.Equal(b64Raw, []byte("false")) {
-		return fmt.Errorf(`JWT header must not set "b64" to false`)
+		return errors.New(`JWT header must not set "b64" to false`)
 	}
 	if !bytes.Equal(b64Raw, []byte("true")) {
-		return fmt.Errorf(`JWT header "b64" must be a boolean`)
+		return errors.New(`JWT header "b64" must be a boolean`)
 	}
 
 	rawCritical, ok := headers[jwtHeaderCrit]
 	var critical []string
 	if !ok || json.Unmarshal(rawCritical, &critical) != nil {
-		return fmt.Errorf(`JWT header "crit" must be an array containing "b64" when "b64" is present`)
+		return errors.New(`JWT header "crit" must be an array containing "b64" when "b64" is present`)
 	}
-	for _, name := range critical {
-		if name == jwtHeaderB64 {
-			return nil
-		}
+	if slices.Contains(critical, jwtHeaderB64) {
+		return nil
 	}
-	return fmt.Errorf(`JWT header "crit" must be an array containing "b64" when "b64" is present`)
+	return errors.New(`JWT header "crit" must be an array containing "b64" when "b64" is present`)
 }
 
 func getJWTAlgorithm(headers map[string]json.RawMessage) (string, error) {
 	rawAlgorithm, ok := headers[jwtHeaderAlg]
 	if !ok {
-		return "", fmt.Errorf(`JWT header must contain an "alg" string`)
+		return "", errors.New(`JWT header must contain an "alg" string`)
 	}
 
 	var algorithm string
 	if err := json.Unmarshal(rawAlgorithm, &algorithm); err != nil || algorithm == "" {
-		return "", fmt.Errorf(`JWT header must contain an "alg" string`)
+		return "", errors.New(`JWT header must contain an "alg" string`)
 	}
 	for i := range len(algorithm) {
 		if algorithm[i] > unicode.MaxASCII {
-			return "", fmt.Errorf(`JWT header must contain an "alg" string`)
+			return "", errors.New(`JWT header must contain an "alg" string`)
 		}
 	}
 	return algorithm, nil

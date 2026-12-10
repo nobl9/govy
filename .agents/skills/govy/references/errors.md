@@ -23,7 +23,7 @@ Inspect or serialize the structured fields.
 func ExampleValidatorError_WithName() {
 	v := govy.New(
 		govy.For(func(t Teacher) string { return t.Name }).
-			Rules(govy.NewRule(func(name string) error { return fmt.Errorf("always fails") })),
+			Rules(govy.NewRule(func(name string) error { return errors.New("always fails") })),
 	).WithName("Teacher")
 
 	err := v.Validate(Teacher{})
@@ -41,7 +41,7 @@ func ExampleValidatorError_WithName() {
 func ExampleValidatorError() {
 	v := govy.New(
 		govy.For(func(t Teacher) string { return t.Name }).
-			Rules(govy.NewRule(func(name string) error { return fmt.Errorf("always fails") })).
+			Rules(govy.NewRule(func(name string) error { return errors.New("always fails") })).
 			WithName("name"),
 	).WithName("Teacher")
 

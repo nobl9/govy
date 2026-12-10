@@ -87,7 +87,7 @@ func TestCmd_InferPath(t *testing.T) {
 func execCmd(t *testing.T, name string, arg ...string) *bytes.Buffer {
 	t.Helper()
 	// #nosec G204
-	cmd := exec.Command(name, arg...)
+	cmd := exec.CommandContext(t.Context(), name, arg...)
 	var stdout, stderr bytes.Buffer
 	cmd.Stderr = &stderr
 	cmd.Stdout = &stdout

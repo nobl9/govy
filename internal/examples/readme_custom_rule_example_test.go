@@ -1,6 +1,7 @@
 package examples
 
 import (
+	"errors"
 	"fmt"
 
 	"github.com/nobl9/govy/pkg/govy"
@@ -14,7 +15,7 @@ func Example_customRules() {
 
 	customRule := govy.NewRule(func(name string) error {
 		if name != "John" {
-			return fmt.Errorf("must be John")
+			return errors.New("must be John")
 		}
 		return nil
 	}).

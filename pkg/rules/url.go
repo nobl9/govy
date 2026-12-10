@@ -3,6 +3,7 @@ package rules
 import (
 	"errors"
 	"net/url"
+	"slices"
 	"strings"
 
 	"github.com/nobl9/govy/internal/messagetemplates"
@@ -138,12 +139,7 @@ func validateURL(u *url.URL) error {
 }
 
 func containsString(values []string, value string) bool {
-	for _, v := range values {
-		if v == value {
-			return true
-		}
-	}
-	return false
+	return slices.Contains(values, value)
 }
 
 func containsStringFold(values []string, value string) bool {

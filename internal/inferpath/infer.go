@@ -349,7 +349,7 @@ func (n pathFinder) findPathInIndexExpr(
 	case *ast.IndexExpr:
 		path, structType = n.findPathInIndexExpr(v, structType)
 	case *ast.Ident:
-		logging.Logger().Debug(fmt.Sprintf("index expression base is identifier: %s", v.Name))
+		logging.Logger().Debug("index expression base is identifier: " + v.Name)
 	default:
 		logging.Logger().Debug(fmt.Sprintf("unexpected type in IndexExpr.X: %T", v))
 		return jsonpath.Path{}, nil

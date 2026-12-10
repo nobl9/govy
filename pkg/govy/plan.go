@@ -1,7 +1,6 @@
 package govy
 
 import (
-	"fmt"
 	"maps"
 	"slices"
 	"strings"
@@ -195,7 +194,7 @@ func (e *missingPredicateDescriptionsError) Error() string {
 			paths = append(paths, loc.propertyPath.String())
 		}
 	}
-	return fmt.Sprintf("predicates without description found at: %s", strings.Join(paths, ", "))
+	return "predicates without description found at: " + strings.Join(paths, ", ")
 }
 
 func aggregatePropertyPlans(builders []planBuilder) []*PropertyPlan {

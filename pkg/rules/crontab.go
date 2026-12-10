@@ -105,7 +105,7 @@ func crontabParseDayField(v string) (int, bool) {
 }
 
 func validateCrontabField(field string, lowerLimit, upperLimit int, parse crontabFieldParseFunc) bool {
-	for _, el := range strings.Split(field, ",") {
+	for el := range strings.SplitSeq(field, ",") {
 		rangeIdx := strings.Index(el, "-")
 		if rangeIdx != -1 {
 			if rangeIdx == 0 || rangeIdx == len(el)-1 {

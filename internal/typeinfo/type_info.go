@@ -56,7 +56,7 @@ func getKindString(typ reflect.Type) string {
 	case reflect.Map:
 		return fmt.Sprintf("map[%s]%s", getKindString(typ.Key()), getKindString(typ.Elem()))
 	case reflect.Slice:
-		return fmt.Sprintf("[]%s", getKindString(typ.Elem()))
+		return "[]" + getKindString(typ.Elem())
 	default:
 		return typ.Kind().String()
 	}

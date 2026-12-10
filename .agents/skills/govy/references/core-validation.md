@@ -31,7 +31,7 @@ Name validators when the resulting error should identify the validated entity.
 func ExampleNew() {
 	v := govy.New(
 		govy.For(func(t Teacher) string { return t.Name }).
-			Rules(govy.NewRule(func(name string) error { return fmt.Errorf("always fails") })),
+			Rules(govy.NewRule(func(name string) error { return errors.New("always fails") })),
 	)
 
 	err := v.Validate(Teacher{})
@@ -49,7 +49,7 @@ func ExampleNew() {
 func ExampleValidator_WithName() {
 	v := govy.New(
 		govy.For(func(t Teacher) string { return t.Name }).
-			Rules(govy.NewRule(func(name string) error { return fmt.Errorf("always fails") })),
+			Rules(govy.NewRule(func(name string) error { return errors.New("always fails") })),
 	).WithName("Teacher")
 
 	err := v.Validate(Teacher{})
@@ -67,7 +67,7 @@ func ExampleValidator_WithName() {
 func ExampleValidator_WithNameFunc() {
 	v := govy.New(
 		govy.For(func(t Teacher) string { return t.Name }).
-			Rules(govy.NewRule(func(name string) error { return fmt.Errorf("always fails") })),
+			Rules(govy.NewRule(func(name string) error { return errors.New("always fails") })),
 	).WithNameFunc(func(t Teacher) string { return "Teacher " + t.Name })
 
 	err := v.Validate(Teacher{Name: "John"})
@@ -99,7 +99,7 @@ Use property-level conditions when only one property branch should be skipped.
 func ExampleValidator_When() {
 	v := govy.New(
 		govy.For(func(t Teacher) string { return t.Name }).
-			Rules(govy.NewRule(func(name string) error { return fmt.Errorf("always fails") })),
+			Rules(govy.NewRule(func(name string) error { return errors.New("always fails") })),
 	).
 		When(func(t Teacher) bool { return t.Age < (50 * year) })
 
@@ -199,7 +199,7 @@ func ExampleValidator_Validate_slice() {
 	teacherValidator := govy.New(
 		govy.For(func(t Teacher) string { return t.Name }).
 			WithName("name").
-			Rules(govy.NewRule(func(name string) error { return fmt.Errorf("always fails") })),
+			Rules(govy.NewRule(func(name string) error { return errors.New("always fails") })),
 	)
 	v := govy.New(
 		govy.ForSlice(govy.GetSelf[[]Teacher]()).
@@ -225,7 +225,7 @@ func ExampleValidator_ValidateSlice() {
 	v := govy.New(
 		govy.For(func(t Teacher) string { return t.Name }).
 			WithName("name").
-			Rules(govy.NewRule(func(name string) error { return fmt.Errorf("always fails") })),
+			Rules(govy.NewRule(func(name string) error { return errors.New("always fails") })),
 	).WithName("Teacher")
 
 	err := v.ValidateSlice([]Teacher{
@@ -262,7 +262,7 @@ func ExampleValidator_Cascade() {
 			Rules(
 				rules.GT(18*year),
 				govy.NewRule(func(time.Duration) error {
-					return fmt.Errorf("always fails")
+					return errors.New("always fails")
 				}),
 			),
 	).

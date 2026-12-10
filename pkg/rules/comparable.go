@@ -194,10 +194,7 @@ func EqualProperties[T, P any](compare ComparisonFunc[T], getters map[string]fun
 		WithErrorCode(ErrorCodeEqualProperties).
 		WithMessageTemplate(tpl).
 		WithDescription(func() string {
-			return fmt.Sprintf(
-				"all of the properties must be equal: %s",
-				strings.Join(collections.SortedKeys(getters), ", "),
-			)
+			return "all of the properties must be equal: " + strings.Join(collections.SortedKeys(getters), ", ")
 		}())
 }
 

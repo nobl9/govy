@@ -136,7 +136,7 @@ func findTemplateFunctionsDocs(root string) [][]string {
 		case *ast.ValueSpec:
 			if len(v.Names) == 1 && v.Names[0].Name == variableName &&
 				len(v.Values) == 1 {
-				logging.Logger().Debug(fmt.Sprintf("found variable: %s", v.Names[0].Name))
+				logging.Logger().Debug("found variable: " + v.Names[0].Name)
 				templateFunctionsExpr = v.Values[0]
 				return false
 			}

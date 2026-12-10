@@ -25,19 +25,26 @@ linters:
     - ineffassign
     - makezero
     - misspell
+    - modernize
     - nakedret
     - nilerr
+    - nilnesserr
+    - noctx
+    - nolintlint
+    - perfsprint
     - prealloc
     - predeclared
     - revive
     - rowserrcheck
     - sqlclosecheck
     - staticcheck
+    - testifylint
     - tparallel
     - unconvert
     - unparam
     # Disabled until https://github.com/dominikh/go-tools/issues/1616 is fixed.
     # - unused
+    - usetesting
     - wastedassign
     - whitespace
   settings:
@@ -57,6 +64,9 @@ linters:
         - G705 # XSS via taint analysis (false positive for CLI stderr output)
     misspell:
       locale: US
+    nolintlint:
+      require-explanation: true
+      require-specific: true
     revive:
       rules:
         - name: unused-parameter

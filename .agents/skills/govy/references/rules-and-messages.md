@@ -49,7 +49,7 @@ Return structured property errors when those failures must identify individual f
 func ExampleRule() {
 	myRule := govy.NewRule(func(name string) error {
 		if name != "Tom" {
-			return fmt.Errorf("Teacher can be only Tom")
+			return errors.New("Teacher can be only Tom")
 		}
 		return nil
 	})
