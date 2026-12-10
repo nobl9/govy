@@ -2,6 +2,7 @@ package govy_test
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 	"regexp"
@@ -44,7 +45,7 @@ const year = 24 * 365 * time.Hour
 func ExampleNew() {
 	v := govy.New(
 		govy.For(func(t Teacher) string { return t.Name }).
-			Rules(govy.NewRule(func(name string) error { return fmt.Errorf("always fails") })),
+			Rules(govy.NewRule(func(name string) error { return errors.New("always fails") })),
 	)
 
 	err := v.Validate(Teacher{})
@@ -62,7 +63,7 @@ func ExampleNew() {
 func ExampleValidator_WithName() {
 	v := govy.New(
 		govy.For(func(t Teacher) string { return t.Name }).
-			Rules(govy.NewRule(func(name string) error { return fmt.Errorf("always fails") })),
+			Rules(govy.NewRule(func(name string) error { return errors.New("always fails") })),
 	).WithName("Teacher")
 
 	err := v.Validate(Teacher{})
@@ -81,7 +82,7 @@ func ExampleValidator_WithName() {
 func ExampleValidator_WithNameFunc() {
 	v := govy.New(
 		govy.For(func(t Teacher) string { return t.Name }).
-			Rules(govy.NewRule(func(name string) error { return fmt.Errorf("always fails") })),
+			Rules(govy.NewRule(func(name string) error { return errors.New("always fails") })),
 	).WithNameFunc(func(t Teacher) string { return "Teacher " + t.Name })
 
 	err := v.Validate(Teacher{Name: "John"})
@@ -110,7 +111,7 @@ func ExampleValidator_WithNameFunc() {
 func ExampleValidatorError_WithName() {
 	v := govy.New(
 		govy.For(func(t Teacher) string { return t.Name }).
-			Rules(govy.NewRule(func(name string) error { return fmt.Errorf("always fails") })),
+			Rules(govy.NewRule(func(name string) error { return errors.New("always fails") })),
 	).WithName("Teacher")
 
 	err := v.Validate(Teacher{})
@@ -130,7 +131,7 @@ func ExampleValidatorError_WithName() {
 func ExampleValidator_When() {
 	v := govy.New(
 		govy.For(func(t Teacher) string { return t.Name }).
-			Rules(govy.NewRule(func(name string) error { return fmt.Errorf("always fails") })),
+			Rules(govy.NewRule(func(name string) error { return errors.New("always fails") })),
 	).
 		When(func(t Teacher) bool { return t.Age < (50 * year) })
 
@@ -169,7 +170,7 @@ func ExampleValidator_When() {
 func ExampleValidatorError() {
 	v := govy.New(
 		govy.For(func(t Teacher) string { return t.Name }).
-			Rules(govy.NewRule(func(name string) error { return fmt.Errorf("always fails") })).
+			Rules(govy.NewRule(func(name string) error { return errors.New("always fails") })).
 			WithName("name"),
 	).WithName("Teacher")
 
@@ -208,7 +209,7 @@ func ExampleValidator_Validate_slice() {
 	teacherValidator := govy.New(
 		govy.For(func(t Teacher) string { return t.Name }).
 			WithName("name").
-			Rules(govy.NewRule(func(name string) error { return fmt.Errorf("always fails") })),
+			Rules(govy.NewRule(func(name string) error { return errors.New("always fails") })),
 	)
 	v := govy.New(
 		govy.ForSlice(govy.GetSelf[[]Teacher]()).
@@ -455,7 +456,7 @@ func ExampleTransform() {
 // to make your rules more readable.
 func ExamplePropertyRules_Required() {
 	alwaysFailingRule := govy.NewRule(func(string) error {
-		return fmt.Errorf("always fails")
+		return errors.New("always fails")
 	})
 
 	v := govy.New(
@@ -497,7 +498,7 @@ func ExamplePropertyRules_Required() {
 // by [govy.ForPointer], as they already behave in the same way.
 func ExamplePropertyRules_OmitEmpty() {
 	alwaysFailingRule := govy.NewRule(func(string) error {
-		return fmt.Errorf("always fails")
+		return errors.New("always fails")
 	})
 
 	v := govy.New(
@@ -536,7 +537,7 @@ func ExamplePropertyRules_HideValue() {
 		govy.For(func(t Teacher) string { return t.Name }).
 			WithName("name").
 			HideValue().
-			Rules(govy.NewRule(func(name string) error { return fmt.Errorf("that Jake is secret") })),
+			Rules(govy.NewRule(func(name string) error { return errors.New("that Jake is secret") })),
 	).WithName("Teacher")
 
 	teacher := Teacher{
@@ -564,7 +565,7 @@ func ExamplePropertyRules_HideValue() {
 // It returns new [govy.Rule] instance which wraps your validation function.
 func ExampleGetSelf() {
 	customRule := govy.NewRule(func(v Teacher) error {
-		return fmt.Errorf("now I have access to the whole teacher")
+		return errors.New("now I have access to the whole teacher")
 	})
 
 	v := govy.New(
@@ -599,7 +600,7 @@ func ExampleGetSelf() {
 func ExampleRule() {
 	myRule := govy.NewRule(func(name string) error {
 		if name != "Tom" {
-			return fmt.Errorf("Teacher can be only Tom")
+			return errors.New("Teacher can be only Tom")
 		}
 		return nil
 	})
@@ -1521,7 +1522,7 @@ func ExamplePropertyRules_When() {
 // See [ExampleValidator_Cascade] for an example of this precedence.
 func ExamplePropertyRules_Cascade() {
 	alwaysFailingRule := govy.NewRule(func(string) error {
-		return fmt.Errorf("always fails")
+		return errors.New("always fails")
 	})
 
 	v := govy.New(
@@ -1565,7 +1566,7 @@ func ExampleValidator_ValidateSlice() {
 	v := govy.New(
 		govy.For(func(t Teacher) string { return t.Name }).
 			WithName("name").
-			Rules(govy.NewRule(func(name string) error { return fmt.Errorf("always fails") })),
+			Rules(govy.NewRule(func(name string) error { return errors.New("always fails") })),
 	).WithName("Teacher")
 
 	err := v.ValidateSlice([]Teacher{
@@ -1607,7 +1608,7 @@ func ExampleValidator_Cascade() {
 			Rules(
 				rules.GT(18*year),
 				govy.NewRule(func(time.Duration) error {
-					return fmt.Errorf("always fails")
+					return errors.New("always fails")
 				}),
 			),
 	).
@@ -1642,7 +1643,7 @@ func ExampleValidatorErrors() {
 			WithName("name").
 			Rules(govy.NewRule(func(name string) error {
 				if name == "John" || name == "Jake" {
-					return fmt.Errorf("fails for John and Jake")
+					return errors.New("fails for John and Jake")
 				}
 				return nil
 			})),
@@ -1854,7 +1855,7 @@ func ExamplePlan() {
 				rules.NEQ("Jerry").
 					WithDetails("Jerry is just a name!"),
 				govy.NewRule(func(v string) error {
-					return fmt.Errorf("some custom error")
+					return errors.New("some custom error")
 				}).
 					WithDescription("this is a custom error!"),
 			),
@@ -1923,7 +1924,7 @@ func ExamplePlan_validation() {
 				rules.NEQ("Jerry").
 					WithDetails("Jerry is just a name!"),
 				govy.NewRule(func(v string) error {
-					return fmt.Errorf("some custom error")
+					return errors.New("some custom error")
 				}).
 					WithDescription("this is a custom error!"),
 			),
@@ -2071,7 +2072,7 @@ func ExampleInferPathModeGenerate() {
 	govyconfig.SetInferredPath(govyconfig.InferredPath{
 		Path: jsonpath.New().Name("name"),
 		File: "pkg/govy/example_test.go",
-		Line: 2078,
+		Line: 2079,
 	})
 
 	v2 := govy.New(

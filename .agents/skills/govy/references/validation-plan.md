@@ -35,7 +35,7 @@ func ExamplePlan() {
 				rules.NEQ("Jerry").
 					WithDetails("Jerry is just a name!"),
 				govy.NewRule(func(v string) error {
-					return fmt.Errorf("some custom error")
+					return errors.New("some custom error")
 				}).
 					WithDescription("this is a custom error!"),
 			),
@@ -66,7 +66,7 @@ func ExamplePlan_validation() {
 				rules.NEQ("Jerry").
 					WithDetails("Jerry is just a name!"),
 				govy.NewRule(func(v string) error {
-					return fmt.Errorf("some custom error")
+					return errors.New("some custom error")
 				}).
 					WithDescription("this is a custom error!"),
 			),

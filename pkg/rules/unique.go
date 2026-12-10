@@ -1,7 +1,6 @@
 package rules
 
 import (
-	"fmt"
 	"strings"
 
 	"github.com/nobl9/govy/internal/collections"
@@ -104,10 +103,7 @@ func UniqueProperties[V, P any, H comparable](
 		WithErrorCode(ErrorCodeUniqueProperties).
 		WithMessageTemplate(tpl).
 		WithDescription(func() string {
-			msg := fmt.Sprintf(
-				"all of the properties must be unique: %s",
-				strings.Join(sortedKeys, ", "),
-			)
+			msg := "all of the properties must be unique: " + strings.Join(sortedKeys, ", ")
 			if len(constraints) > 0 {
 				msg += ", according to the following constraints: " + strings.Join(constraints, ", ")
 			}

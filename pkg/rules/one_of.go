@@ -1,7 +1,6 @@
 package rules
 
 import (
-	"fmt"
 	"slices"
 	"strings"
 
@@ -128,8 +127,7 @@ func MutuallyExclusive[T any](required bool, getters map[string]func(parent T) a
 		WithErrorCode(ErrorCodeMutuallyExclusive).
 		WithMessageTemplate(tpl).
 		WithDescription(func() string {
-			return fmt.Sprintf("properties are mutually exclusive: %s",
-				strings.Join(collections.SortedKeys(getters), ", "))
+			return "properties are mutually exclusive: " + strings.Join(collections.SortedKeys(getters), ", ")
 		}())
 }
 
@@ -181,6 +179,6 @@ func MutuallyDependent[T any](getters map[string]func(parent T) any) govy.Rule[T
 		WithErrorCode(ErrorCodeMutuallyDependent).
 		WithMessageTemplate(tpl).
 		WithDescription(func() string {
-			return fmt.Sprintf("properties are mutually dependent: %s", strings.Join(sortedKeys, ", "))
+			return "properties are mutually dependent: " + strings.Join(sortedKeys, ", ")
 		}())
 }

@@ -184,7 +184,7 @@ For value hiding and its limits, read [Errors](errors.md#hide-property-values).
 ```go
 func ExamplePropertyRules_Required() {
 	alwaysFailingRule := govy.NewRule(func(string) error {
-		return fmt.Errorf("always fails")
+		return errors.New("always fails")
 	})
 
 	v := govy.New(
@@ -218,7 +218,7 @@ func ExamplePropertyRules_Required() {
 ```go
 func ExamplePropertyRules_OmitEmpty() {
 	alwaysFailingRule := govy.NewRule(func(string) error {
-		return fmt.Errorf("always fails")
+		return errors.New("always fails")
 	})
 
 	v := govy.New(
@@ -254,7 +254,7 @@ func ExamplePropertyRules_HideValue() {
 		govy.For(func(t Teacher) string { return t.Name }).
 			WithName("name").
 			HideValue().
-			Rules(govy.NewRule(func(name string) error { return fmt.Errorf("that Jake is secret") })),
+			Rules(govy.NewRule(func(name string) error { return errors.New("that Jake is secret") })),
 	).WithName("Teacher")
 
 	teacher := Teacher{
@@ -281,7 +281,7 @@ Use property-level When to keep branch-specific rules isolated.
 ```go
 func ExampleGetSelf() {
 	customRule := govy.NewRule(func(v Teacher) error {
-		return fmt.Errorf("now I have access to the whole teacher")
+		return errors.New("now I have access to the whole teacher")
 	})
 
 	v := govy.New(
@@ -337,7 +337,7 @@ A property override does not change a validator-level stop between properties.
 ```go
 func ExamplePropertyRules_Cascade() {
 	alwaysFailingRule := govy.NewRule(func(string) error {
-		return fmt.Errorf("always fails")
+		return errors.New("always fails")
 	})
 
 	v := govy.New(

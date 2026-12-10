@@ -77,7 +77,7 @@ func ExampleValidatorErrors() {
 			WithName("name").
 			Rules(govy.NewRule(func(name string) error {
 				if name == "John" || name == "Jake" {
-					return fmt.Errorf("fails for John and Jake")
+					return errors.New("fails for John and Jake")
 				}
 				return nil
 			})),
