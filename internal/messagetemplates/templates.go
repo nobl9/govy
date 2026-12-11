@@ -12,6 +12,7 @@ const commonTemplateSuffix = "{{- if .Examples }} {{ formatExamples .Examples }}
 // templateKey is a key that uniquely identifies a message template.
 type templateKey int
 
+// Template keys identify the built-in validation message templates.
 const (
 	LengthTemplate templateKey = iota + 1
 	MinLengthTemplate

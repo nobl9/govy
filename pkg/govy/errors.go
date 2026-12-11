@@ -13,11 +13,13 @@ import (
 )
 
 const (
+	// ErrorCodeSeparator separates the components of an error code chain.
 	ErrorCodeSeparator     = string(errorCodeSeparatorRune)
 	errorCodeSeparatorRune = ':'
 	hiddenValue            = "[hidden]"
 )
 
+// NewValidatorError wraps errs without copying the slice or its property errors.
 func NewValidatorError(errs PropertyErrors) *ValidatorError {
 	return &ValidatorError{Errors: errs}
 }

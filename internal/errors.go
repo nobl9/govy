@@ -1,3 +1,4 @@
+// Package internal provides shared validation, error formatting, and module helpers.
 package internal
 
 import (

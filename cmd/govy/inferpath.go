@@ -106,11 +106,12 @@ func (n *inferPathCommand) Run() error {
 	}
 
 	buf := new(bytes.Buffer)
-	if err := inferredPathsTemplate.Execute(buf, inferPathTemplateData{
+	err := inferredPathsTemplate.Execute(buf, inferPathTemplateData{
 		ProgramInvocation: fmt.Sprintf("%s %s", govyCmdName, strings.Join(os.Args[1:], " ")),
 		Package:           n.pkg,
 		Paths:             paths,
-	}); err != nil {
+	})
+	if err != nil {
 		return fmt.Errorf("failed to execute template: %w", err)
 	}
 	formatted, err := format.Source(buf.Bytes())

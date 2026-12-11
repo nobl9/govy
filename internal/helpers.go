@@ -9,6 +9,7 @@ import (
 	"sync"
 )
 
+// Validation metadata shared by required and optional property rules.
 const (
 	RequiredMessage     = "property is required but was empty"
 	RequiredDescription = "property is required"

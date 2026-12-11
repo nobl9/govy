@@ -1,3 +1,4 @@
+// This example module exercises property path inference across package boundaries.
 package main
 
 import (

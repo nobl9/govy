@@ -5,6 +5,7 @@ import (
 	"github.com/nobl9/govy/pkg/govy"
 )
 
+// Error codes identify built-in rule failures independently of their messages.
 const (
 	ErrorCodeRequired                      govy.ErrorCode = internal.RequiredErrorCode
 	ErrorCodeForbidden                     govy.ErrorCode = "forbidden"

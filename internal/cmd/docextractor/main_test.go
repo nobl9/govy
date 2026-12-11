@@ -905,11 +905,8 @@ func copyBenchmarkMarkdownFixture(
 			b.Fatalf("failed to create benchmark directory for %q: %v", destination, err)
 		}
 		// #nosec G703 -- destination is under b.TempDir.
-		if err = os.WriteFile(
-			destination,
-			contents,
-			0o600,
-		); err != nil {
+		err = os.WriteFile(destination, contents, 0o600)
+		if err != nil {
 			b.Fatalf("failed to write benchmark input %q: %v", destination, err)
 		}
 		text := string(contents)
@@ -926,7 +923,7 @@ func copyBenchmarkMarkdownFixture(
 	)
 	sourceSkillDir := filepath.Join(repoRoot, ".agents", "skills", "govy")
 	destinationSkillDir := filepath.Join(workspace, ".agents", "skills", "govy")
-	if err := filepath.WalkDir(sourceSkillDir, func(path string, entry fs.DirEntry, err error) error {
+	err := filepath.WalkDir(sourceSkillDir, func(path string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
@@ -939,11 +936,12 @@ func copyBenchmarkMarkdownFixture(
 		}
 		readAndCopy(path, filepath.Join(destinationSkillDir, relativePath))
 		return nil
-	}); err != nil {
+	})
+	if err != nil {
 		b.Fatalf("failed to copy benchmark skill fixture: %v", err)
 	}
 
-	if err := filepath.WalkDir(repoRoot, func(path string, entry fs.DirEntry, err error) error {
+	err = filepath.WalkDir(repoRoot, func(path string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
@@ -957,7 +955,8 @@ func copyBenchmarkMarkdownFixture(
 			metrics.exampleGoFiles++
 		}
 		return nil
-	}); err != nil {
+	})
+	if err != nil {
 		b.Fatalf("failed to count benchmark example files: %v", err)
 	}
 	return []string{

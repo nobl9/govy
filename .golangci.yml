@@ -68,9 +68,22 @@ linters:
       require-explanation: true
       require-specific: true
     revive:
+      enable-default-rules: false
+      enable-all-rules: false
       rules:
-        - name: unused-parameter
-          disabled: true
+        - name: blank-imports
+        - name: context-as-argument
+        - name: early-return
+        - name: exported
+          arguments:
+            - disable-stuttering-check
+        - name: forbidden-call-in-wg-go
+        - name: if-return
+        - name: indent-error-flow
+        - name: multiline-if-init
+        - name: package-comments
+        - name: redundant-test-main-exit
+        - name: unnecessary-if
   exclusions:
     generated: strict
     paths:

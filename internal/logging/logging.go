@@ -16,10 +16,12 @@ var (
 	logLevel *slog.LevelVar
 )
 
+// Logger returns the shared logger configured for Govy diagnostics.
 func Logger() *slog.Logger {
 	return logger.Load()
 }
 
+// SetLogLevel changes the minimum severity emitted by the shared logger.
 func SetLogLevel(level slog.Level) {
 	logLevel.Set(level)
 }
