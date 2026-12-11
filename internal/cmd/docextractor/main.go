@@ -224,7 +224,7 @@ func embedExamples(root string, paths []string) {
 			embedExamplesInMarkdown(resolver, path)
 			continue
 		}
-		if err = filepath.WalkDir(path, func(path string, entry fs.DirEntry, err error) error { // #nosec G703
+		err = filepath.WalkDir(path, func(path string, entry fs.DirEntry, err error) error { // #nosec G703
 			if err != nil {
 				return err
 			}
@@ -233,7 +233,8 @@ func embedExamples(root string, paths []string) {
 			}
 			embedExamplesInMarkdown(resolver, path)
 			return nil
-		}); err != nil {
+		})
+		if err != nil {
 			logFatal(err, "Failed to walk Markdown directory %q", path)
 		}
 	}
@@ -338,7 +339,7 @@ func renderGeneratedDocs(root, docsRef string) string {
 		logFatal(err, "Failed to stat generated docs path %q", path)
 	}
 	if info.IsDir() {
-		if err = filepath.WalkDir(path, func(path string, entry fs.DirEntry, err error) error { // #nosec G703
+		err = filepath.WalkDir(path, func(path string, entry fs.DirEntry, err error) error { // #nosec G703
 			if err != nil {
 				return err
 			}
@@ -347,7 +348,8 @@ func renderGeneratedDocs(root, docsRef string) string {
 			}
 			files = append(files, path)
 			return nil
-		}); err != nil {
+		})
+		if err != nil {
 			logFatal(err, "Failed to walk generated docs path %q", path)
 		}
 	} else {
@@ -682,7 +684,7 @@ func (r *embeddedExampleResolver) indexExampleFiles(functionName string) {
 	if r.exampleFilesIndexed {
 		return
 	}
-	if err := filepath.WalkDir(r.root, func(path string, entry fs.DirEntry, err error) error { // #nosec G703
+	err := filepath.WalkDir(r.root, func(path string, entry fs.DirEntry, err error) error { // #nosec G703
 		if err != nil {
 			return err
 		}
@@ -699,7 +701,8 @@ func (r *embeddedExampleResolver) indexExampleFiles(functionName string) {
 		r.parseFile(file)
 		r.indexFile(file)
 		return nil
-	}); err != nil {
+	})
+	if err != nil {
 		logFatal(err, "Failed to find embedded example %q", functionName)
 	}
 	for _, matches := range r.functions {

@@ -52,10 +52,7 @@ func validateJWTUsingJWS(s string) error {
 	if signatureSegment == "" {
 		return errors.New(`JWT signature segment must not be empty unless alg is "none"`)
 	}
-	if err = validateJWTBase64URLSegment(signatureSegment, "JWT signature"); err != nil {
-		return err
-	}
-	return nil
+	return validateJWTBase64URLSegment(signatureSegment, "JWT signature")
 }
 
 // validateJWSB64Header validates the `b64` JWS Header Parameter for JWTs.

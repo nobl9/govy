@@ -73,11 +73,17 @@ linters:
       rules:
         - name: blank-imports
         - name: context-as-argument
+        - name: early-return
         - name: exported
           arguments:
             - disable-stuttering-check
         - name: forbidden-call-in-wg-go
+        - name: if-return
+        - name: indent-error-flow
+        - name: multiline-if-init
         - name: package-comments
+        - name: redundant-test-main-exit
+        - name: unnecessary-if
         - name: unchecked-type-assertion
           arguments:
             - accept-ignored-assertion-result: true
