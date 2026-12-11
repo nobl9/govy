@@ -113,6 +113,7 @@ func (p planOptions) apply(opts []PlanOption) planOptions {
 	return p
 }
 
+// PlanOption configures validation plan generation by [Plan].
 type PlanOption func(options planOptions) planOptions
 
 // PlanRequirePredicateDescription returns a [PlanOption] that will cause [Plan] to return an error

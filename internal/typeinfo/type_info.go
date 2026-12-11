@@ -1,3 +1,4 @@
+// Package typeinfo describes Go types for validation plans.
 package typeinfo
 
 import (

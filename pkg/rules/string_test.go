@@ -4744,6 +4744,7 @@ func assertPaymentBankingRuleError(
 	t.Helper()
 	assert.Require(t, assert.EqualError(t, err, expectedError))
 	assert.Require(t, assert.IsType[*govy.RuleError](t, err))
+	//nolint:revive // Require stops the test if IsType reports a different error type.
 	ruleError := err.(*govy.RuleError)
 	assert.Equal(t, expectedError, ruleError.Description)
 	assert.Equal(t, errorCode, ruleError.Code)

@@ -1,3 +1,4 @@
+// Command docextractor updates template documentation and embeds examples in Markdown.
 package main
 
 import (
@@ -155,10 +156,19 @@ func findTemplateFunctionsDocs(root string) [][]string {
 
 	templateFunctions := make(map[string]string, len(compositeLiteral.Elts))
 	for _, el := range compositeLiteral.Elts {
-		kv := el.(*ast.KeyValueExpr)
+		kv, ok := el.(*ast.KeyValueExpr)
+		if !ok {
+			logFatal(nil, "Template function entry must be a key-value pair")
+		}
 
-		key := kv.Key.(*ast.BasicLit)
-		value := kv.Value.(*ast.Ident)
+		key, ok := kv.Key.(*ast.BasicLit)
+		if !ok || key.Kind != token.STRING {
+			logFatal(nil, "Template function name must be a string literal")
+		}
+		value, ok := kv.Value.(*ast.Ident)
+		if !ok {
+			logFatal(nil, "Template function value must be a local function name")
+		}
 
 		funcName, err := strconv.Unquote(key.Value)
 		if err != nil {

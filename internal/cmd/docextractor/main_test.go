@@ -543,6 +543,50 @@ func TestDocextractorCLI(t *testing.T) {
 		t.Fatalf("failed to build docextractor: %v\n%s", err, buildOutput)
 	}
 
+	tests := []struct {
+		name    string
+		literal string
+		message string
+	}{
+		{
+			name:    "unkeyed template entry",
+			literal: "[]any{upper}",
+			message: "Template function entry must be a key-value pair",
+		},
+		{
+			name:    "nonliteral template name",
+			literal: "map[string]any{name: upper}",
+			message: "Template function name must be a string literal",
+		},
+		{
+			name:    "rune template name",
+			literal: "map[rune]any{'x': upper}",
+			message: "Template function name must be a string literal",
+		},
+		{
+			name:    "inline template function",
+			literal: "map[string]any{\"upper\": func(value string) string { return value }}",
+			message: "Template function value must be a local function name",
+		},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			root := t.TempDir()
+			writeTestFile(t, filepath.Join(root, "go.mod"), "module example.com/fixture\n\ngo 1.25.5\n", 0o644)
+			writeTestFile(
+				t,
+				filepath.Join(root, "internal", "messagetemplates", "functions.go"),
+				"package messagetemplates\n\nvar templateFunctions = "+test.literal+"\n",
+				0o644,
+			)
+
+			stdout, stderr, err := runCommand(t, binaryPath, root)
+			assertExitCode(t, err)
+			assert.Equal(t, "Running docextractor...\n", stdout)
+			assert.Equal(t, test.message, decodeFatalLog(t, stderr).Message)
+		})
+	}
+
 	t.Run("default mode remains idempotent", func(t *testing.T) {
 		root := t.TempDir()
 		writeTestFile(t, filepath.Join(root, "go.mod"), "module example.com/fixture\n\ngo 1.25.5\n", 0o644)

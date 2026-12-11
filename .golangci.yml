@@ -68,9 +68,19 @@ linters:
       require-explanation: true
       require-specific: true
     revive:
+      enable-default-rules: false
+      enable-all-rules: false
       rules:
-        - name: unused-parameter
-          disabled: true
+        - name: blank-imports
+        - name: context-as-argument
+        - name: exported
+          arguments:
+            - disable-stuttering-check
+        - name: forbidden-call-in-wg-go
+        - name: package-comments
+        - name: unchecked-type-assertion
+          arguments:
+            - accept-ignored-assertion-result: true
   exclusions:
     generated: strict
     paths:

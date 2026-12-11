@@ -1,3 +1,4 @@
+// Command govy generates property paths for validation rules.
 package main
 
 import (

@@ -7,6 +7,7 @@ import "strings"
 type ErrorCode string
 
 const (
+	// ErrorCodeTransform identifies a failure to transform a property before validation.
 	ErrorCodeTransform ErrorCode = "transform"
 )
 

@@ -22,21 +22,21 @@ func TestRuleSet(t *testing.T) {
 	t.Run("first fails", func(t *testing.T) {
 		err := r.Validate("baz_bar")
 		assert.Require(t, assert.Error(t, err))
-		errs := err.(govy.RuleSetError)
+		errs := mustErrorType[govy.RuleSetError](t, err)
 		assert.Require(t, assert.Len(t, errs, 1))
 		assert.EqualError(t, errs[0], "string must start with 'foo' prefix")
 	})
 	t.Run("second fails", func(t *testing.T) {
 		err := r.Validate("foo_baz")
 		assert.Require(t, assert.Error(t, err))
-		errs := err.(govy.RuleSetError)
+		errs := mustErrorType[govy.RuleSetError](t, err)
 		assert.Require(t, assert.Len(t, errs, 1))
 		assert.EqualError(t, errs[0], "string must end with 'bar' suffix")
 	})
 	t.Run("both fail", func(t *testing.T) {
 		err := r.Validate("baz_baz")
 		assert.Require(t, assert.Error(t, err))
-		errs := err.(govy.RuleSetError)
+		errs := mustErrorType[govy.RuleSetError](t, err)
 		assert.Require(t, assert.Len(t, errs, 2))
 		assert.EqualError(t, errs[0], "string must start with 'foo' prefix")
 		assert.EqualError(t, errs[1], "string must end with 'bar' suffix")
@@ -53,9 +53,9 @@ func TestRuleSetWithErrorCode(t *testing.T) {
 	err := r.Validate("baz_bar")
 
 	assert.Require(t, assert.Error(t, err))
-	errs := err.(govy.RuleSetError)
+	errs := mustErrorType[govy.RuleSetError](t, err)
 	assert.Require(t, assert.Len(t, errs, 1))
-	ruleErr := errs[0].(*govy.RuleError)
+	ruleErr := mustErrorType[*govy.RuleError](t, errs[0])
 	assert.Equal(t, govy.RuleError{
 		Message:     "string must start with 'foo' prefix",
 		Code:        "my-code:string_starts_with",
@@ -82,10 +82,10 @@ func TestRuleSetToPointer(t *testing.T) {
 	t.Run("fails", func(t *testing.T) {
 		err := rp.Validate(ptr("baz-bar"))
 		assert.Require(t, assert.Error(t, err))
-		errs := err.(govy.RuleSetError)
+		errs := mustErrorType[govy.RuleSetError](t, err)
 		assert.Require(t, assert.Len(t, errs, 1))
 		assert.EqualError(t, errs[0], "string must start with 'foo' prefix")
-		assert.Equal(t, govy.ErrorCode("my-code:string_starts_with"), errs[0].(*govy.RuleError).Code)
+		assert.Equal(t, govy.ErrorCode("my-code:string_starts_with"), mustErrorType[*govy.RuleError](t, errs[0]).Code)
 	})
 }
 
@@ -129,7 +129,7 @@ func TestRuleSetCascade(t *testing.T) {
 			err := test.ruleSet.Validate("baz_baz")
 
 			assert.Require(t, assert.Error(t, err))
-			errs := err.(govy.RuleSetError)
+			errs := mustErrorType[govy.RuleSetError](t, err)
 			assert.Require(t, assert.Len(t, errs, len(test.expectedErr)))
 			assert.Equal(t, test.expectedErr, errs)
 		})

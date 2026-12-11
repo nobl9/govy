@@ -452,6 +452,7 @@ func mustErrorType[T error](t *testing.T, err error) T {
 	t.Helper()
 	assert.Require(t, assert.Error(t, err))
 	assert.Require(t, assert.IsType[T](t, err))
+	//nolint:revive // Require stops the test if IsType reports a different error type.
 	return err.(T)
 }
 
