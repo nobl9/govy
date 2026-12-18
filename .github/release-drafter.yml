@@ -2,38 +2,47 @@ name-template: "v$RESOLVED_VERSION"
 tag-template: "v$RESOLVED_VERSION"
 categories:
   - title: ⚠️  Breaking Changes
-    labels:
-      - breaking-change
+    when:
+      labels:
+        - breaking-change
   - title: 🚀 Features
-    labels:
-      - enhancement
+    when:
+      labels:
+        - enhancement
   - title: 💻 Fixed Vulnerabilities
-    labels:
-      - security
+    when:
+      labels:
+        - security
   - title: 🐞 Bug Fixes
-    labels:
-      - bug
+    when:
+      labels:
+        - bug
   - title: 🧰 Maintenance
     collapse-after: 3
-    labels:
-      - chore
-      - infrastructure
-      - dependencies
-      - test
-change-template: "- $TITLE (#$NUMBER) @$AUTHOR"
+    when:
+      labels:
+        - chore
+        - infrastructure
+        - dependencies
+        - test
+  - type: version-resolver
+    semver-increment: major
+    when:
+      labels:
+        - major
+  - type: version-resolver
+    semver-increment: minor
+    when:
+      labels:
+        - minor
+        - breaking-change
+  - type: version-resolver
+    semver-increment: patch
+    when:
+      labels:
+        - patch
+change-template: "- $CHANGE_TITLE ($CHANGE_REFERENCE) @$CHANGE_AUTHOR"
 change-title-escapes: '\<*_&' # You can add # and @ to disable mentions, and add ` to disable code blocks.
-version-resolver:
-  major:
-    labels:
-      - major
-  minor:
-    labels:
-      - minor
-      - breaking-change
-  patch:
-    labels:
-      - patch
-  default: patch
 autolabeler:
   # Pull requests scope.
   - label: enhancement
